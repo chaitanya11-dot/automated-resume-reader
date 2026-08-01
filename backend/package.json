@@ -1,0 +1,19 @@
+{
+  "name": "resume-reader-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local, key-free backend for Automated Resume Reader. No external AI API or API key required — all matching, scoring and ATS analysis run on-device with rule-based NLP.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^2.0.1",
+    "natural": "^6.12.0",
+    "pdf-parse": "^1.1.1"
+  }
+}
