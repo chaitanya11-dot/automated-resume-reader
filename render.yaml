@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: automated-resume-reader-backend
+    env: node
+    plan: free
+    repo: https://github.com/chaitanya11-dot/automated-resume-reader
+    branch: main
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+    autoDeploy: true
