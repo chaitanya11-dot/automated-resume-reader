@@ -1,65 +1,20 @@
 # Automated Resume Reader
 
-<<<<<<< HEAD
-AI-style resume screening and analysis platform — **runs 100% locally, no API keys, no external AI service, no signup.**
+AI-style resume screening and analysis platform — runs locally or on your server.
 
-This version replaces the original Gemini API-based flow with a local Node/Express backend.
-The frontend still extracts PDF/TXT text in the browser, and the backend performs all matching, scoring, and ATS analysis locally.
+This repository contains a Vite + React frontend and a Node.js + Express backend (in `backend/`). The frontend extracts PDF/TXT text in the browser and sends text to the backend for deterministic, rule-based analysis (no external AI APIs required).
 
-## How it works
+## Quick start (local)
 
-- **Frontend**: React + Vite, browser-side PDF/TXT extraction via `pdf.js`.
-- **Backend**: Node.js + Express, rule-based NLP scoring and analysis.
-- **No external AI service**: all resume analysis runs on-device or on your server.
-
-## Run locally
-
-### 1. Install dependencies
-
-From the project root:
+1. Install dependencies (root + backend):
 
 ```bash
+# from project root
 npm install
-```
 
-Then install backend dependencies:
-
-```bash
+# then install backend deps
 cd backend
 npm install
-```
-
-### 2. Start the backend
-
-```bash
-cd backend
-npm start
-```
-
-Default backend URL:
-
-```text
-http://localhost:5000
-```
-
-### 3. Start the frontend in development
-
-From the project root:
-
-```bash
-npm run dev
-```
-
-Open the URL Vite prints (default `http://localhost:3000`). In dev mode, `/api/*` requests are proxied to `http://localhost:5000` automatically.
-
-## Production deploy
-
-### Option A: Serve frontend from backend
-
-1. Build the frontend from the project root:
-
-```bash
-npm run build
 ```
 
 2. Start the backend:
@@ -67,56 +22,64 @@ npm run build
 ```bash
 cd backend
 npm start
+# backend runs on http://localhost:5000 by default
 ```
 
-The backend is configured to serve the generated `dist/` frontend files when they exist.
-
-### Option B: Deploy frontend and backend separately
-
-If the frontend and backend are served from different origins, set `VITE_API_BASE_URL` before building the frontend:
+3. Start the frontend (dev):
 
 ```bash
-VITE_API_BASE_URL=https://your-backend.example.com/api npm run build
+# from project root
+npm run dev
+# open the URL Vite prints (default http://localhost:3000)
 ```
 
-Then deploy the static `dist/` folder separately and make sure the frontend points to the backend's API.
+In development, the frontend proxies `/api/*` to `http://localhost:5000` (see `vite.config.ts`).
+
+## Deploy
+
+Recommended setup for production:
+
+- Backend: Render (web service)
+- Frontend: Vercel (static site)
+
+### Backend → Render
+
+1. `render.yaml` is included in the repo to create a Node web service named `automated-resume-reader-backend`.
+2. In Render, create a new Web Service or let Render detect the manifest on connect. The manifest runs `cd backend && npm install` then `cd backend && npm start`.
+3. Render provides the public URL and sets `PORT` automatically.
+
+If you prefer the backend to also serve the frontend, update the service's build command to run `npm run build` at the repo root before starting the backend.
+
+### Frontend → Vercel
+
+1. `vercel.json` is included and configures Vercel to run `npm run build` (uses `@vercel/static-build`) and serve the `dist/` directory.
+2. In the Vercel dashboard, import the repository and create a new project. Vercel will use `vercel.json` to build and deploy the frontend.
+3. If the frontend should call your Render backend, set an environment variable in Vercel or configure `VITE_API_BASE_URL` when building:
+
+```bash
+VITE_API_BASE_URL=https://your-render-backend.onrender.com/api npm run build
+```
 
 ## API
 
-- `GET /api/health`
-  - Response: `{ status: "ok", requiresApiKey: false, engine: "local-rule-based" }`
-- `POST /api/analyze`
-  - Request: `{ jobDescription: string, resumes: [{ fileName, text }] }`
-  - Response: array of `{ fileName, analysis }`
-- `POST /api/analyze/upload`
-  - Multipart form upload version for file-based clients.
-- `POST /api/rewrite`
-  - Request: `{ resumeText, jobDescriptionText }`
-  - Response: `{ rewrittenText }`
+- `GET /api/health` → `{ status: "ok", requiresApiKey: false, engine: "local-rule-based" }`
+- `POST /api/analyze` → `{ jobDescription: string, resumes: [{ fileName, text }] }` → array of `{ fileName, analysis }`
+- `POST /api/analyze/upload` → multipart/form-data upload for file-based clients
+- `POST /api/rewrite` → `{ resumeText, jobDescriptionText }` → `{ rewrittenText }`
 
 ## Notes
 
-- This is a deterministic, rule-based system, not an LLM.
-- Skill matching depends on `backend/src/data/skillsData.js`.
-- "Soft match" uses TF-IDF cosine similarity, not semantic inference.
-- Certification detection and learning-resource suggestions are static, local rules.
+- This is a deterministic, rule-based system (not an LLM); accuracy depends on the built-in dictionaries and heuristics in `backend/src/`.
+- The repo intentionally does not commit build artifacts (`dist/`) — Render and Vercel build on deploy.
 
 ## Tech stack
 
 - Frontend: React + Vite + TypeScript
 - Backend: Node.js + Express
 - Local NLP: `natural`, `pdf-parse`
-=======
-AI-powered resume screening and analysis platform built with React + Vite.
 
-## Features
-- Bulk resume upload
-- Job description matching
-- AI scoring & feedback
-- Modern dashboard UI
-
-## Tech Stack
-- React
-- Vite
-- TypeScript
->>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
+---
+If you want, I can:
+- Update `render.yaml` so the backend build also runs the frontend build (single service), or
+- Create a separate Render static site for the frontend and a web service for the backend.
+Tell me which you'd like and I'll apply the change and push it.
