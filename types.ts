@@ -52,6 +52,7 @@ export interface CandidateAnalysis {
   fullAnalysis: AnalysisResult;
 }
 
+<<<<<<< HEAD
 export interface RecentAnalysis {
   id: string;
   jobTitle: string;
@@ -59,6 +60,8 @@ export interface RecentAnalysis {
   when: string;
 }
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 // New types for file upload status
 export type FileProcessingStatus = 'pending' | 'processing' | 'success' | 'error';
 
@@ -66,6 +69,9 @@ export interface FileUploadStatus {
   id: string;
   file: File;
   status: FileProcessingStatus;
+<<<<<<< HEAD
   progress?: number;
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   error?: string;
 }

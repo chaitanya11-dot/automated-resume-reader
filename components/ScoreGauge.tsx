@@ -153,6 +153,7 @@ export const ResumeAnalysisResults: React.FC<ResumeAnalysisResultsProps> = ({ re
         return filtered;
     }, [results, searchTerm, filterVerdict, sortBy]);
 
+<<<<<<< HEAD
     const exportCsv = () => {
         if (displayedResults.length === 0) return;
 
@@ -198,6 +199,8 @@ export const ResumeAnalysisResults: React.FC<ResumeAnalysisResultsProps> = ({ re
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
     };
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 
     const renderContent = () => {
         if (isLoading && results.length === 0) {
@@ -303,7 +306,11 @@ export const ResumeAnalysisResults: React.FC<ResumeAnalysisResultsProps> = ({ re
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white whitespace-nowrap">Resume Analysis Results</h3>
                 <div className="flex items-center gap-2 w-full md:w-auto">
+<<<<<<< HEAD
                     <button onClick={exportCsv} className="px-4 h-10 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-500 rounded-md text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-600 w-full md:w-auto">Export</button>
+=======
+                    <button className="px-4 h-10 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-500 rounded-md text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-600 w-full md:w-auto">Export</button>
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
                 </div>
             </div>
 

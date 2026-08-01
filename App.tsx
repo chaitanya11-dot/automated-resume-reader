@@ -4,17 +4,30 @@ import { Sidebar, Header } from './components/ResultsDashboard';
 import { Dashboard } from './components/FileUpload';
 import { ResumeAnalysisResults } from './components/ScoreGauge';
 import { AnalysisDetailModal } from './data/templates';
+<<<<<<< HEAD
 import { JobDescriptionsView } from './components/JobDescriptions';
 import { SettingsView } from './components/Settings';
 import { ToastProvider } from './components/Toast'; // Import the ToastProvider
 import type { CandidateAnalysis, AnalysisResult, JobDescription, FileUploadStatus, RecentAnalysis } from './types';
 import { analyzeResume, rewriteResume, getInputAsText } from './services/resumeService';
+=======
+import { Login } from './components/Login';
+import { JobDescriptionsView } from './components/JobDescriptions';
+import { SettingsView } from './components/Settings';
+import { ToastProvider } from './components/Toast'; // Import the ToastProvider
+import type { CandidateAnalysis, AnalysisResult, JobDescription, FileUploadStatus } from './types';
+import { analyzeResume, rewriteResume, getInputAsText } from './services/geminiService';
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 
 export interface StoredAnalysis extends CandidateAnalysis {
   resumeText: string;
 }
 
 const App: React.FC = () => {
+<<<<<<< HEAD
+=======
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   const [analysisResults, setAnalysisResults] = useState<StoredAnalysis[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +36,7 @@ const App: React.FC = () => {
   const [jdText, setJdText] = useState<string>('');
   const [processingStatus, setProcessingStatus] = useState<{ current: number; total: number } | null>(null);
   const [resumeFileStatuses, setResumeFileStatuses] = useState<FileUploadStatus[]>([]);
+<<<<<<< HEAD
   const [selectedResumeFiles, setSelectedResumeFiles] = useState<File[]>([]);
   const [recentAnalyses, setRecentAnalyses] = useState<RecentAnalysis[]>([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -74,6 +88,18 @@ const App: React.FC = () => {
     } catch (error) {
       console.error("Failed to load job descriptions from local storage", error);
       return defaultJobDescriptions;
+=======
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  
+  // Initialize job descriptions from local storage, or as an empty array if none are found.
+  const [jobDescriptions, setJobDescriptions] = useState<JobDescription[]>(() => {
+    try {
+      const savedJds = window.localStorage.getItem('jobDescriptions');
+      return savedJds ? JSON.parse(savedJds) : [];
+    } catch (error) {
+      console.error("Failed to load job descriptions from local storage", error);
+      return [];
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     }
   });
 
@@ -87,6 +113,7 @@ const App: React.FC = () => {
     return false; // Default for non-browser environments
   });
 
+<<<<<<< HEAD
   const [language, setLanguage] = useState(() => {
     if (typeof window !== 'undefined' && window.localStorage) {
       return localStorage.language ?? 'en-US';
@@ -94,6 +121,8 @@ const App: React.FC = () => {
     return 'en-US';
   });
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   useEffect(() => {
     if (isDarkMode) {
         document.documentElement.classList.add('dark');
@@ -104,15 +133,22 @@ const App: React.FC = () => {
     }
   }, [isDarkMode]);
 
+<<<<<<< HEAD
   useEffect(() => {
     document.documentElement.lang = language;
     localStorage.setItem('language', language);
   }, [language]);
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   // Persist job descriptions to local storage whenever they change.
   useEffect(() => {
     try {
       window.localStorage.setItem('jobDescriptions', JSON.stringify(jobDescriptions));
+<<<<<<< HEAD
+=======
+    // FIX: Added an opening curly brace to the catch block to fix a syntax error.
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     } catch (error) {
       console.error("Failed to save job descriptions to local storage", error);
     }
@@ -125,14 +161,23 @@ const App: React.FC = () => {
       status: 'pending' as const,
     }));
     setResumeFileStatuses(newFileStatuses);
+<<<<<<< HEAD
     setSelectedResumeFiles(files);
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     setAnalysisResults([]); // Clear previous results when new files are selected
   };
 
 
+<<<<<<< HEAD
   const handleAnalyze = async (jdInput: { file?: File; text?: string; label?: string }) => {
     const resumeFiles = selectedResumeFiles.length > 0 ? selectedResumeFiles : resumeFileStatuses.map(fs => fs.file);
     if (resumeFiles.length === 0) return;
+=======
+  const handleAnalyze = async (jdInput: { file?: File; text?: string }) => {
+    const pendingFiles = resumeFileStatuses.filter(fs => fs.status === 'pending' || fs.status === 'error');
+    if (pendingFiles.length === 0) return;
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     
     setIsLoading(true);
     setError(null);
@@ -143,8 +188,16 @@ const App: React.FC = () => {
         setJdText(jdContent);
         setActiveView('ResumeAnalysis');
 
+<<<<<<< HEAD
         setResumeFileStatuses(prev => prev.map(fs => ({ ...fs, status: 'processing', error: undefined })));
 
+=======
+        setResumeFileStatuses(prev => prev.map(fs => ({ ...fs, status: 'processing' })));
+
+        const resumeFiles = resumeFileStatuses.map(fs => fs.file);
+        
+        // Single, efficient API call for batch processing
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
         const batchResults = await analyzeResume(jdContent, resumeFiles);
 
         const newAnalysisResults: StoredAnalysis[] = [];
@@ -182,6 +235,7 @@ const App: React.FC = () => {
 
         setAnalysisResults(newAnalysisResults.sort((a, b) => b.relevanceScore - a.relevanceScore));
         setResumeFileStatuses(finalFileStatuses);
+<<<<<<< HEAD
         setRecentAnalyses(prev => [
           {
             id: crypto.randomUUID(),
@@ -191,6 +245,8 @@ const App: React.FC = () => {
           },
           ...prev.slice(0, 4),
         ]);
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred during analysis.";
@@ -207,6 +263,26 @@ const App: React.FC = () => {
   };
 
 
+<<<<<<< HEAD
+=======
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+  };
+  
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    // Optional: Reset state on logout
+    setAnalysisResults([]);
+    setResumeFileStatuses([]);
+    // Do not clear job descriptions on logout to persist them
+    setActiveView('Dashboard');
+  };
+
+  if (!isAuthenticated) {
+    return <Login onLogin={handleLogin} />;
+  }
+
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   return (
     <ToastProvider>
       <div className="flex h-screen bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-sans">
@@ -217,7 +293,11 @@ const App: React.FC = () => {
           setIsOpen={setIsSidebarOpen}
         />
         <div className="flex-1 flex flex-col overflow-hidden">
+<<<<<<< HEAD
           <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
+=======
+          <Header onLogout={handleLogout} onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
           <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6 md:p-8">
             {activeView === 'Dashboard' && 
               <Dashboard 
@@ -226,8 +306,11 @@ const App: React.FC = () => {
                   jobDescriptions={jobDescriptions} 
                   processingStatus={processingStatus}
                   resumeFileStatuses={resumeFileStatuses}
+<<<<<<< HEAD
                   selectedResumeFiles={selectedResumeFiles}
                   recentAnalyses={recentAnalyses}
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
                   onResumeFilesChange={handleResumeFilesChange}
               />
             }
@@ -240,7 +323,11 @@ const App: React.FC = () => {
                 />
             )}
             {activeView === 'JobDescriptions' && <JobDescriptionsView jobDescriptions={jobDescriptions} setJobDescriptions={setJobDescriptions} />}
+<<<<<<< HEAD
             {activeView === 'Settings' && <SettingsView isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} language={language} setLanguage={setLanguage} />}
+=======
+            {activeView === 'Settings' && <SettingsView isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />}
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
           </main>
         </div>
         {selectedAnalysis && (

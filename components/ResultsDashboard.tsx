@@ -16,6 +16,7 @@ const CloseIcon: React.FC = () => (
     </svg>
 );
 
+<<<<<<< HEAD
 const BellIcon: React.FC = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
       <path d="M10 2a4 4 0 00-4 4v2.586l-.707.707A1 1 0 005 11h10a1 1 0 00.707-1.707L14 8.586V6a4 4 0 00-4-4z" />
@@ -23,6 +24,8 @@ const BellIcon: React.FC = () => (
     </svg>
 );
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 interface NavItemProps {
   icon: React.ReactNode;
   label: string;
@@ -52,9 +55,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeView, setActiveView, isO
     
     const navContent = (
       <nav className="flex-1 px-4 py-6 space-y-2">
+<<<<<<< HEAD
         <NavItem icon={<DashboardIcon />} label="Overview" active={activeView === 'Dashboard'} onClick={() => handleNavigation('Dashboard')} />
         <NavItem icon={<BriefcaseIcon />} label="Job Descriptions" active={activeView === 'JobDescriptions'} onClick={() => handleNavigation('JobDescriptions')} />
         <NavItem icon={<ChartBarIcon />} label="Analysis" active={activeView === 'ResumeAnalysis'} onClick={() => handleNavigation('ResumeAnalysis')} />
+=======
+        <NavItem icon={<DashboardIcon />} label="Dashboard" active={activeView === 'Dashboard'} onClick={() => handleNavigation('Dashboard')} />
+        <NavItem icon={<BriefcaseIcon />} label="Job Descriptions" active={activeView === 'JobDescriptions'} onClick={() => handleNavigation('JobDescriptions')} />
+        <NavItem icon={<ChartBarIcon />} label="Resume Analysis" active={activeView === 'ResumeAnalysis'} onClick={() => handleNavigation('ResumeAnalysis')} />
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
         <NavItem icon={<CogIcon />} label="Settings" active={activeView === 'Settings'} onClick={() => handleNavigation('Settings')} />
       </nav>
     );
@@ -91,10 +100,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeView, setActiveView, isO
 
 
 interface HeaderProps {
+<<<<<<< HEAD
     onToggleSidebar: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => (
+=======
+    onLogout: () => void;
+    onToggleSidebar: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onLogout, onToggleSidebar }) => (
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   <header className="h-16 bg-white dark:bg-slate-800/50 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-4 sm:px-6 flex-shrink-0">
     <div className="flex items-center gap-4">
        <button 
@@ -107,6 +124,16 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => (
       <h2 className="hidden sm:block text-lg font-semibold text-slate-900 dark:text-white">AI Innomatics - Placement Team</h2>
     </div>
     <div className="flex items-center gap-4">
+<<<<<<< HEAD
+=======
+       <span className="hidden lg:inline text-sm font-medium text-slate-700 dark:text-slate-200">Welcome, Admin</span>
+       <button 
+        onClick={onLogout}
+        className="px-4 py-2 bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-sm font-medium hover:bg-slate-300 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-800"
+       >
+        Logout
+       </button>
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     </div>
   </header>
 );

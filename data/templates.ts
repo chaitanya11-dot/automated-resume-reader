@@ -88,6 +88,7 @@ export const AnalysisDetailModal: React.FC<AnalysisDetailModalProps> = ({ analys
     const [rewrittenResume, setRewrittenResume] = useState<string | null>(null);
     const [rewriteError, setRewriteError] = useState<string | null>(null);
 
+<<<<<<< HEAD
     const parseRewriteOutput = (text: string) => {
         const sections = {
             tailoredHighlights: '',
@@ -131,6 +132,8 @@ export const AnalysisDetailModal: React.FC<AnalysisDetailModalProps> = ({ analys
             .map((line, index) => line.replace(/^[-•]\s*/, ''));
     };
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     const handleRewriteClick = async () => {
         setIsRewriting(true);
         setRewriteError(null);
@@ -144,8 +147,11 @@ export const AnalysisDetailModal: React.FC<AnalysisDetailModalProps> = ({ analys
         }
     };
 
+<<<<<<< HEAD
     const parsedRewrite = rewrittenResume ? parseRewriteOutput(rewrittenResume) : null;
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     return React.createElement('div',
         {
             className: "fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-center items-center p-4",
@@ -209,6 +215,7 @@ export const AnalysisDetailModal: React.FC<AnalysisDetailModalProps> = ({ analys
                 React.createElement('div', null,
                     React.createElement('h3', { className: "font-semibold text-lg text-slate-800 dark:text-slate-100 mb-4" }, "AI Resume Rewriter"),
                     rewrittenResume ? (
+<<<<<<< HEAD
                         React.createElement('div', { className: "space-y-6" },
                             React.createElement('div', { className: "rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-5" },
                                 React.createElement('div', { className: "flex items-center justify-between mb-3" },
@@ -255,13 +262,26 @@ export const AnalysisDetailModal: React.FC<AnalysisDetailModalProps> = ({ analys
                     ) : (
                         React.createElement('div', { className: "rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/60 p-6 text-center" },
                             React.createElement('p', { className: "mb-4 text-slate-600 dark:text-slate-300 text-base" }, "Get a cleaner, employer-friendly summary of your resume with targeted job keywords."),
+=======
+                        React.createElement('div', null,
+                            React.createElement('h4', { className: "font-semibold text-slate-700 dark:text-slate-200 mb-2" }, "Rewritten Resume:"),
+                            React.createElement('pre', { className: "bg-slate-100 dark:bg-slate-900/50 p-4 rounded-lg text-sm whitespace-pre-wrap font-sans text-slate-700 dark:text-slate-200" }, rewrittenResume)
+                        )
+                    ) : (
+                        React.createElement('div', { className: "text-center p-6 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-lg" },
+                            React.createElement('p', { className: "mb-4 text-slate-600 dark:text-slate-300" }, "Rewrite this resume to better match the job description."),
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
                             React.createElement('button',
                                 {
                                     onClick: handleRewriteClick,
                                     disabled: isRewriting,
                                     className: "px-5 py-2.5 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 },
+<<<<<<< HEAD
                                 isRewriting ? 'Rewriting...' : 'Tailor my resume'
+=======
+                                isRewriting ? 'Rewriting...' : 'Rewrite with AI'
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
                             ),
                             rewriteError && React.createElement('p', { className: "text-rose-500 mt-4 text-sm" }, rewriteError)
                         )

@@ -1,5 +1,6 @@
 # Automated Resume Reader
 
+<<<<<<< HEAD
 AI-style resume screening and analysis platform — **runs 100% locally, no API keys, no external AI service, no signup.**
 
 This version replaces the original Gemini API-based flow with a local Node/Express backend.
@@ -105,3 +106,17 @@ Then deploy the static `dist/` folder separately and make sure the frontend poin
 - Frontend: React + Vite + TypeScript
 - Backend: Node.js + Express
 - Local NLP: `natural`, `pdf-parse`
+=======
+AI-powered resume screening and analysis platform built with React + Vite.
+
+## Features
+- Bulk resume upload
+- Job description matching
+- AI scoring & feedback
+- Modern dashboard UI
+
+## Tech Stack
+- React
+- Vite
+- TypeScript
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3

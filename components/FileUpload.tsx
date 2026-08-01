@@ -1,6 +1,13 @@
+<<<<<<< HEAD
 import React, { useState } from 'react';
 import { StatCard } from './FeedbackCard';
 import type { JobDescription, FileUploadStatus, RecentAnalysis } from '../types';
+=======
+// FIX: Import 'useState' from React to fix 'Cannot find name' errors.
+import React, { useState } from 'react';
+import { StatCard } from './FeedbackCard';
+import type { JobDescription, FileUploadStatus } from '../types';
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
 
 const ChevronDownIcon: React.FC = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" viewBox="0 0 20 20" fill="currentColor">
@@ -63,8 +70,13 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({ title, supportedFiles, isMu
             return;
         }
 
+<<<<<<< HEAD
         const files: globalThis.File[] = Array.from(event.target.files);
         const validFiles: globalThis.File[] = [];
+=======
+        const files = Array.from(event.target.files);
+        const validFiles: File[] = [];
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
         const invalidFileNames: string[] = [];
 
         const allowedMimeTypes = ['application/pdf', 'text/plain'];
@@ -120,6 +132,7 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({ title, supportedFiles, isMu
             {validationError && (
                 <p className="text-xs text-rose-500 dark:text-rose-400 mt-2 text-left">{validationError}</p>
             )}
+<<<<<<< HEAD
             {fileStatuses && fileStatuses.length > 0 ? (
                 <FileStatusList fileStatuses={fileStatuses} />
             ) : selectedFiles && selectedFiles.length > 0 ? (
@@ -128,6 +141,10 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({ title, supportedFiles, isMu
                         <p key={file.name} className="truncate">{file.name}</p>
                     ))}
                 </div>
+=======
+            {fileStatuses ? (
+                <FileStatusList fileStatuses={fileStatuses} />
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
             ) : (
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">{getSelectedFilesText()}</p>
             )}
@@ -136,17 +153,28 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({ title, supportedFiles, isMu
 };
 
 interface DashboardProps {
+<<<<<<< HEAD
   onAnalyze: (jdInput: { file?: File; text?: string; label?: string }) => void;
+=======
+  onAnalyze: (jdInput: { file?: File; text?: string }) => void;
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   isLoading: boolean;
   jobDescriptions: JobDescription[];
   processingStatus: { current: number; total: number } | null;
   resumeFileStatuses: FileUploadStatus[];
+<<<<<<< HEAD
   selectedResumeFiles: File[];
   recentAnalyses: RecentAnalysis[];
   onResumeFilesChange: (files: File[]) => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobDescriptions, processingStatus, resumeFileStatuses, selectedResumeFiles, recentAnalyses, onResumeFilesChange }) => {
+=======
+  onResumeFilesChange: (files: File[]) => void;
+}
+
+export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobDescriptions, processingStatus, resumeFileStatuses, onResumeFilesChange }) => {
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   const [jdFile, setJdFile] = useState<File[]>([]);
   const [selectedJdId, setSelectedJdId] = useState('');
 
@@ -164,6 +192,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobD
       }
   };
 
+<<<<<<< HEAD
   const selectedJd = jobDescriptions.find(jd => jd.id === selectedJdId);
   const jdPreview = selectedJd ? selectedJd.title : jdFile.length ? jdFile[0].name : 'No job description selected';
   const resumePreview = selectedResumeFiles.length ? `${selectedResumeFiles.length} resume${selectedResumeFiles.length === 1 ? '' : 's'} selected` : 'No resumes selected yet';
@@ -173,15 +202,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobD
       const jdInput = selectedJd
         ? { text: selectedJd.description, label: selectedJd.title }
         : { file: jdFile[0], label: jdFile[0]?.name };
+=======
+  const handleAnalysisClick = () => {
+    const selectedJd = jobDescriptions.find(jd => jd.id === selectedJdId);
+    if ((selectedJd || jdFile.length > 0) && resumeFileStatuses.length > 0) {
+      const jdInput = selectedJd ? { text: selectedJd.description } : { file: jdFile[0] };
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
       onAnalyze(jdInput);
     }
   };
 
   const isButtonDisabled = isLoading || (jdFile.length === 0 && !selectedJdId) || resumeFileStatuses.length === 0;
 
+<<<<<<< HEAD
   const noResumeFiles = resumeFileStatuses.length === 0;
   const shouldShowResumeMessage = noResumeFiles && !(jdFile.length > 0 || selectedJdId);
 
+=======
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
   const buttonText = () => {
     if (isLoading && processingStatus && processingStatus.total > 0) {
       return `Processing... (${processingStatus.current}/${processingStatus.total})`;
@@ -195,10 +233,16 @@ export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobD
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<<<<<<< HEAD
         <StatCard title="Active jobs" value={jobDescriptions.length.toString()} change={`${jobDescriptions.length} saved`} />
         <StatCard title="Upload status" value={resumeFileStatuses.length.toString()} change={`${selectedResumeFiles.length} resume${selectedResumeFiles.length === 1 ? '' : 's'} selected`} />
         <StatCard title="Current JD" value={selectedJdId ? 'Saved' : jdFile.length ? 'Uploaded' : 'None'} change={jdPreview} />
         <StatCard title="Ready to analyze" value={isButtonDisabled ? 'No' : 'Yes'} changeType={isButtonDisabled ? undefined : 'increase'} />
+=======
+        {/* FIX: The 'value' prop for StatCard expects a string. Converted the number 'jobDescriptions.length' to a string. */}
+        <StatCard title="Active jobs" value={jobDescriptions.length.toString()} change={`${jobDescriptions.length} saved`} />
+        <StatCard title="Avg Processing" value="2.3s" change="-15% faster than before" changeType="decrease" />
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
       </div>
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -234,7 +278,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onAnalyze, isLoading, jobD
         <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Upload Resumes</h3>
              <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">Upload up to 50 resumes for a batch analysis against the selected job description.</p>
+<<<<<<< HEAD
             <FileDropzone title="Upload multiple resumes for batch processing" supportedFiles="Supports PDF, TXT files up to 50MB total" isMultiple={true} onFilesChange={onResumeFilesChange} fileStatuses={resumeFileStatuses} selectedFiles={selectedResumeFiles} />
+=======
+            <FileDropzone title="Upload multiple resumes for batch processing" supportedFiles="Supports PDF, TXT files up to 50MB total" isMultiple={true} onFilesChange={onResumeFilesChange} fileStatuses={resumeFileStatuses} />
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
         </div>
       </div>
        <div className="mt-6 flex justify-center sm:justify-end">

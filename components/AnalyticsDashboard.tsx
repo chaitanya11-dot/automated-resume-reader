@@ -73,7 +73,11 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ results 
       return acc;
     }, {} as Record<string, number>);
 
+<<<<<<< HEAD
   const sortedMissingSkills = (Object.entries(missingSkillsCount) as [string, number][])
+=======
+  const sortedMissingSkills = Object.entries(missingSkillsCount)
+>>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     .sort(([, a], [, b]) => b - a)
     .slice(0, 10); // Top 10
 
