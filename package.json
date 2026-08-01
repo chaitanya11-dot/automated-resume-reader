@@ -9,14 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-<<<<<<< HEAD
     "react-dom": "^18.3.1",
     "react": "^18.3.1",
-=======
-    "react-dom": "^19.1.1",
-    "react": "^19.1.1",
-    "@google/genai": "^1.20.0",
->>>>>>> 3ba8ff7395f6d56436e784b6810c48a1a2cd6bc3
     "pdfjs-dist": "4.4.168",
     "chart.js": "4.4.2",
     "react-chartjs-2": "5.2.0"
